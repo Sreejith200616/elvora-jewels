@@ -1,0 +1,251 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public storefront branding, contact details, hero content, SEO fields, and conditional Google Maps settings managed by the owner.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "heroHeadline": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "heroSubheadline": { "type": "string", "maxLength": 400 },
+        "heroImageUrl": { "type": "string", "maxLength": 100000 },
+        "logoUrl": { "type": "string", "maxLength": 100000 },
+        "announcementEnabled": { "type": "boolean" },
+        "announcementText": { "type": "string", "maxLength": 180 },
+        "aboutTitle": { "type": "string", "maxLength": 140 },
+        "aboutStory": { "type": "string", "maxLength": 2000 },
+        "craftPromise": { "type": "string", "maxLength": 1200 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 25 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "streetAddress": { "type": "string", "maxLength": 300 },
+        "mapsEmbedUrl": { "type": "string", "maxLength": 600 },
+        "businessHours": { "type": "string", "maxLength": 160 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "seoTitle": { "type": "string", "maxLength": 80 },
+        "seoDescription": { "type": "string", "maxLength": 200 },
+        "seededInitialCatalog": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "heroHeadline", "phone", "whatsapp", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Gold jewellery product display item with specifications, variants, stock tracking, and enquiry readiness.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": ["Necklaces", "Chains", "Rings", "Bangles", "Bracelets", "Earrings", "Pendants", "Mangalsutras", "Bridal", "Traditional"]
+        },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[A-Za-z0-9\\-_]+$" },
+        "purity": { "type": "string", "enum": ["22K Gold", "18K Gold", "24K Gold Coin"] },
+        "weightGrams": { "type": "number" },
+        "sizes": { "type": "array", "description": "Up to 12 available sizes or models." },
+        "stockQty": { "type": "number" },
+        "lowStockThreshold": { "type": "number" },
+        "status": { "type": "string", "enum": ["In Stock", "Low Stock", "Made to Order", "Hidden"] },
+        "featured": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "craftNote": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 100000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "sku", "purity", "weightGrams", "sizes", "stockQty", "lowStockThreshold", "status", "featured", "description", "craftNote", "imageUrl", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Jewellery design, customization, and craftsmanship services shown on the Services page.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "emoji": { "type": "string", "maxLength": 16 },
+        "highlight": { "type": "string", "maxLength": 160 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "summary", "emoji", "highlight", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Photography and video gallery items showcased on the public Gallery page.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Bridal", "Necklaces", "Bangles", "Earrings", "Rings", "Craftsmanship", "Showroom"] },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 100000 },
+        "caption": { "type": "string", "maxLength": 400 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "mediaType", "mediaUrl", "caption", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question and answer displayed on the FAQ page.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ReviewItem": {
+      "title": "ReviewItem",
+      "description": "Real customer review submitted publicly as pending and visible only after owner approval.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "ornamentType": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "ornamentType", "rating", "comment", "status", "createdAt", "updatedAt"]
+    },
+    "EnquiryItem": {
+      "title": "EnquiryItem",
+      "description": "Private customer product or general enquiry containing PII, accessible only to admins.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 80 },
+        "productName": { "type": "string", "maxLength": 120 },
+        "selectedVariant": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Quoted", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "phone", "email", "productId", "productName", "selectedVariant", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AppointmentItem": {
+      "title": "AppointmentItem",
+      "description": "Private showroom/consultation booking containing customer PII, accessible only to admins.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "email": { "type": "string", "maxLength": 120 },
+        "preferredDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "timeSlot": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "interest": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "phone", "email", "preferredDate", "timeSlot", "interest", "notes", "status", "createdAt", "updatedAt"]
+    },
+    "OrderTrack": {
+      "title": "OrderTrack",
+      "description": "Privacy-safe order status tracker lookup document keyed by Order Reference Code (no phone/email/address stored).",
+      "type": "object",
+      "properties": {
+        "refCode": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "itemSummary": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "stage": { "type": "string", "enum": ["Received", "Designing", "Crafting", "Quality Check", "Ready", "Delivered"] },
+        "expectedDate": { "type": "string", "maxLength": 30 },
+        "publicNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["refCode", "customerLabel", "itemSummary", "stage", "expectedDate", "publicNote", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicitly authorized admin UID entry for role-based access control.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "label": { "type": "string", "maxLength": 80 },
+        "inviteHash": { "type": "string", "pattern": "^([a-f0-9]{64})?$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "AdminInvite": {
+      "title": "AdminInvite",
+      "description": "Single-use owner-issued OTP invite keyed by SHA-256 hash of the OTP code (plaintext OTP is never stored).",
+      "type": "object",
+      "properties": {
+        "maskedCode": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "label": { "type": "string", "maxLength": 80 },
+        "targetEmail": { "type": "string", "maxLength": 120 },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "used": { "type": "boolean" },
+        "revoked": { "type": "boolean" },
+        "usedByUid": { "type": "string", "maxLength": 128 },
+        "usedByEmail": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "usedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["maskedCode", "label", "targetEmail", "expiresAt", "used", "revoked", "usedByUid", "usedByEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Single public settings document (`main`)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly browsable jewellery catalogue (non-hidden items)."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Public craftsmanship & custom jewellery services."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Public photography and video showcase items."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Public FAQ accordion entries."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewItem" },
+      "description": "Customer-submitted reviews (created pending, listed publicly when approved)."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/EnquiryItem" },
+      "description": "Private customer enquiries (Admin read/update/delete only)."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/AppointmentItem" },
+      "description": "Private consultation/showroom bookings (Admin read/update/delete only)."
+    },
+    "/orderTracks/{refId}": {
+      "schema": { "$ref": "#/entities/OrderTrack" },
+      "description": "Order progress lookup by exact refId (no public collection list)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "RBAC admin registry."
+    },
+    "/adminInvites/{inviteHash}": {
+      "schema": { "$ref": "#/entities/AdminInvite" },
+      "description": "Owner-issued single-use OTP invites keyed by SHA-256 hash."
+    }
+  }
+}

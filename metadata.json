@@ -1,0 +1,6 @@
+{
+  "name": "ELVORA JEWELS",
+  "description": "Luxury handcrafted gold jewellery showcase in Coimbatore with bespoke enquiries, appointment booking, order status tracking, and a private owner Admin Panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
